@@ -1,0 +1,380 @@
+@import "tailwindcss";
+
+/* ============================================================
+   X15 AI Atendimento — Premium Design System
+   Tailwind v4 compatible — custom styles use @layer
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* X15 Brand Colors */
+    --x15-red: #e11d48;
+    --x15-red-dark: #be123c;
+    --x15-orange: #f97316;
+    --x15-amber: #f59e0b;
+    --x15-mustard: #eab308;
+
+    /* Surfaces */
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-tertiary: #1a1a25;
+    --bg-chat: #0d0d14;
+    --bg-elevated: #16161f;
+    --bg-hover: rgba(255, 255, 255, 0.04);
+
+    /* Text */
+    --text-primary: #f0f0f5;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    --text-inverse: #0a0a0f;
+
+    /* Borders */
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-accent: rgba(249, 115, 22, 0.3);
+    --border-focus: rgba(249, 115, 22, 0.5);
+
+    /* Accents */
+    --accent-orange: #f97316;
+    --accent-amber: #f59e0b;
+    --accent-red: #e11d48;
+    --accent-green: #22c55e;
+    --accent-blue: #3b82f6;
+
+    /* Gradients */
+    --accent-gradient: linear-gradient(135deg, #f97316 0%, #f59e0b 50%, #eab308 100%);
+    --accent-gradient-hover: linear-gradient(135deg, #ea580c 0%, #d97706 50%, #ca8a04 100%);
+    --success-gradient: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    --red-gradient: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+
+    /* Chat Bubbles */
+    --bubble-user: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    --bubble-bot: #16161f;
+    --bubble-bot-border: rgba(255, 255, 255, 0.08);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 20px rgba(249, 115, 22, 0.15);
+
+    /* Spacing */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-pill: 9999px;
+
+    /* Transitions */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  #__next, main {
+    height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+
+  ::selection { background: rgba(249, 115, 22, 0.3); color: var(--text-primary); }
+}
+
+@layer components {
+
+  /* ============= Glass ============= */
+  .glass {
+    background: rgba(18, 18, 26, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .glass-strong {
+    background: rgba(18, 18, 26, 0.95);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+  }
+
+  /* ============= Gradient Text ============= */
+  .gradient-text {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ============= Cards ============= */
+  .card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-base);
+  }
+  .card:hover {
+    border-color: var(--border-accent);
+    box-shadow: var(--shadow-glow);
+  }
+  .card-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .card-shine::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent 40%, rgba(249,115,22,0.03) 45%, rgba(249,115,22,0.06) 50%, rgba(249,115,22,0.03) 55%, transparent 60%);
+    animation: shine 8s infinite linear;
+    pointer-events: none;
+  }
+
+  /* ============= Buttons ============= */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--radius-lg);
+    padding: 10px 20px;
+    transition: all var(--transition-base);
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--accent-gradient);
+    color: white;
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.3);
+  }
+  .btn-primary:hover {
+    background: var(--accent-gradient-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(249, 115, 22, 0.4);
+  }
+  .btn-secondary {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+  }
+  .btn-secondary:hover {
+    background: var(--bg-elevated);
+    border-color: var(--border-accent);
+    color: var(--text-primary);
+  }
+  .btn-ghost { background: transparent; color: var(--text-secondary); }
+  .btn-ghost:hover { background: var(--bg-hover); color: var(--text-primary); }
+  .btn-icon { width: 40px; height: 40px; padding: 0; border-radius: var(--radius-md); }
+  .btn-sm { font-size: 12px; padding: 6px 12px; border-radius: var(--radius-sm); }
+  .btn-danger { background: var(--red-gradient); color: white; }
+
+  /* ============= Quick Action Chips ============= */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .chip:hover {
+    border-color: var(--accent-orange);
+    background: rgba(249, 115, 22, 0.08);
+    color: var(--accent-orange);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(249, 115, 22, 0.15);
+  }
+
+  /* ============= Menu Item Chip ============= */
+  .menu-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-tertiary);
+    min-width: 180px;
+  }
+  .menu-chip:hover {
+    border-color: var(--accent-orange);
+    background: rgba(249, 115, 22, 0.06);
+    transform: scale(1.02);
+  }
+  .menu-chip .menu-chip-name { font-weight: 500; color: var(--text-primary); }
+  .menu-chip .menu-chip-price {
+    font-weight: 700; font-size: 12px;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ============= Chat ============= */
+  .chat-bg-pattern {
+    background-image:
+      radial-gradient(circle at 15% 50%, rgba(249, 115, 22, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.03) 0%, transparent 40%),
+      radial-gradient(circle at 50% 80%, rgba(225, 29, 72, 0.02) 0%, transparent 40%);
+  }
+
+  .typing-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    animation: typing-bounce 1.4s infinite ease-in-out;
+  }
+  .typing-dot:nth-child(1) { animation-delay: 0s; }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  /* ============= Badges ============= */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge-success { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
+  .badge-warning { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+  .badge-danger { background: rgba(225, 29, 72, 0.15); color: #e11d48; }
+  .badge-info { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+  .badge-orange { background: rgba(249, 115, 22, 0.15); color: #f97316; }
+  .badge-neutral { background: rgba(156, 163, 175, 0.1); color: #9ca3af; }
+
+  /* ============= Admin Nav ============= */
+  .admin-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    color: var(--text-secondary);
+  }
+  .admin-nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+  .admin-nav-item.active {
+    background: rgba(249, 115, 22, 0.1);
+    color: var(--accent-orange);
+    font-weight: 600;
+  }
+
+  /* ============= Form Controls ============= */
+  .input {
+    width: 100%;
+    padding: 10px 16px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-family: inherit;
+    transition: all var(--transition-fast);
+    outline: none;
+  }
+  .input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1); }
+  .input::placeholder { color: var(--text-muted); }
+  textarea.input { resize: vertical; min-height: 80px; line-height: 1.6; }
+  .label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+
+  /* ============= Tabs ============= */
+  .tab-bar { display: flex; gap: 2px; background: var(--bg-tertiary); border-radius: var(--radius-md); padding: 3px; }
+  .tab {
+    flex: 1;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    color: var(--text-muted);
+    border: none;
+    background: transparent;
+  }
+  .tab:hover { color: var(--text-secondary); }
+  .tab.active { background: var(--bg-secondary); color: var(--accent-orange); font-weight: 600; box-shadow: var(--shadow-sm); }
+
+  /* ============= Order Steps ============= */
+  .order-step { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+  .order-step-dot {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; flex-shrink: 0;
+  }
+  .order-step-active .order-step-dot { background: var(--accent-gradient); color: white; box-shadow: 0 0 12px rgba(249, 115, 22, 0.4); }
+  .order-step-done .order-step-dot { background: var(--success-gradient); color: white; }
+  .order-step-pending .order-step-dot { background: var(--bg-tertiary); color: var(--text-muted); border: 1px solid var(--border-subtle); }
+}
+
+/* ============= Animations (outside @layer so they work globally) ============= */
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.3); }
+  50% { box-shadow: 0 0 0 8px rgba(249, 115, 22, 0); }
+}
+
+@keyframes float-anim {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@layer utilities {
+  .pulse-glow { animation: pulse-glow 2s infinite; }
+  .float { animation: float-anim 3s ease-in-out infinite; }
+  .fade-in-up { animation: fade-in-up 0.3s ease-out; }
+}
